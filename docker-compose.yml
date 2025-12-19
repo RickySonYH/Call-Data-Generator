@@ -1,0 +1,19 @@
+# [advice from AI] 대화록 생성기 Docker Compose 설정
+version: '3.8'
+
+services:
+  generator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecommerce-dialogue-generator
+    network_mode: host
+    volumes:
+      - ./src:/app/src
+      - ./data/output:/app/data/output
+      - ./tests:/app/tests
+    environment:
+      - OLLAMA_HOST=localhost
+      - OLLAMA_PORT=11434
+      - PYTHONUNBUFFERED=1
+
